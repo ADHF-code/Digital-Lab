@@ -12,6 +12,7 @@ if socket.gethostbyname(HOST)!='5.222.13.101':raise SystemExit('DNS address mism
 base=Path('/usr/lib/adhfi-digital-lab')
 if not (base/'pedidos.py').exists():raise SystemExit('Install the v0.10 package first.')
 (base/'nexu_gateway.py').write_text(GATEWAY_SOURCE)
+(base/'nexu_gateway.py').chmod(0o644)
 env=Path('/etc/adhfi-digital-lab/nexu.env')
 values={}
 if env.exists():
